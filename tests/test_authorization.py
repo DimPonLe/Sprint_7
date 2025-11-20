@@ -1,6 +1,6 @@
 import pytest
 import allure
-from data import get_courier_data, generate_random_string
+from helpers import get_courier_data, generate_random_string
 
 @allure.feature("Авторизация курьера")
 class TestCourierAuthorization:

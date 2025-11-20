@@ -1,6 +1,6 @@
 import pytest
 import allure
-from data import get_order_data
+from helpers import get_order_data
 
 @allure.feature("Заказы (создание и получение массива)")
 class TestOrderCreation:
@@ -18,6 +18,10 @@ class TestOrderCreation:
         order_data = get_order_data(color)
         response = api_client.create_order(order_data)
         assert response.status_code == 201
+        response_body = response.json()
+        assert "track" in response_body, "В ответе отсутствует поле 'track'"
+        assert isinstance(response_body["track"], int), "Поле 'track' должно быть числом"
+        assert response_body["track"] > 0, "Номер трека должен быть положительным числом"
 
     @allure.title("Проверка структуры ответа при создании заказа")
     @allure.description("Тестирует структуру ответа - наличие поле track")

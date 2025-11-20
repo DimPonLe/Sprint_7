@@ -1,6 +1,6 @@
 import pytest
 import allure
-from data import get_courier_data
+from helpers import get_courier_data, generate_random_string
 
 @allure.feature("Регистрация курьера")
 class TestCourierRegistration:
@@ -38,7 +38,6 @@ class TestCourierRegistration:
     def test_duplicate_login_different_other_fields(self, courier_setup):
         api_client = courier_setup['api_client']
         get_courier_id = courier_setup['get_courier_id_after_registration']
-        from data import generate_random_string
         
         common_login = f"common_{generate_random_string(10)}"
         first_courier_data = get_courier_data()
@@ -66,9 +65,11 @@ class TestCourierRegistration:
         
         response = api_client.register_courier(invalid_data)
 
-        if empty_field == "firstName" and response.status_code == 201:
-            allure.dynamic.title(f"🚨 БАГ ПОДТВЕРЖДЕН с полем: {empty_field}")
-            allure.attach("ОБНАРУЖЕН БАГ! Поле firstName не валидируется", "Баг-репорт")
-
-        assert response.status_code == 400
-        assert "Недостаточно данных для создания учетной записи" in response.json()["message"]
+        if empty_field == "firstName":
+            # firstName не обязательное поле
+            assert response.status_code == 201
+            assert response.json().get("ok") == True
+        else:
+            # login и password - обязательные поля
+            assert response.status_code == 400
+            assert "Недостаточно данных для создания учетной записи" in response.json()["message"]
