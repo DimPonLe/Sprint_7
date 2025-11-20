@@ -1,0 +1,1 @@
+{"uuid": "f409619f-b962-46e3-b7b6-f1b44c115f5f", "children": ["6b4fe092-1628-4b1f-82f4-147e6f9962ae"], "befores": [{"name": "api_client", "status": "passed", "steps": [{"name": "Создание API клиента", "status": "passed", "start": 1763644950629, "stop": 1763644950629}], "start": 1763644950629, "stop": 1763644950629}], "start": 1763644950629, "stop": 1763644954026}
